@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohnish Giripunje — Adobe Commerce Technical Lead · Agentic AI for Commerce</title>
-<meta name="description" content="Adobe Commerce Technical Lead building agentic AI for commerce. Voice-cloned daily check-in agent, LangGraph, RAG, Magento 2, ACCS, Edge Delivery Services.">
+<meta name="description" content="Adobe Commerce Technical Lead building agentic AI for commerce. Voice-cloned daily check-in agent, Web QA Agent, LangGraph, RAG, Magento 2, ACCS, Edge Delivery Services.">
 <style>
   :root{
     --bg:#0b0e14; --bg2:#11151f; --card:#151a27; --border:#232b3d;
@@ -88,6 +88,7 @@
     </div>
     <div class="cta">
       <a class="btn primary" href="#voice-agent">▶ Hear the voice agent</a>
+      <a class="btn" href="#qa-agent">🧪 Web QA Agent</a>
       <a class="btn" href="https://github.com/mohnish1992">GitHub profile</a>
       <a class="btn" href="https://github.com/mohnish1992/voice-checkin-agent">Voice Agent repo</a>
     </div>
@@ -154,6 +155,50 @@
   </div>
 </section>
 
+<section id="qa-agent">
+  <div class="wrap">
+    <span class="tag">Private product</span>
+    <h2>Web QA Agent — vibe-testing for any website</h2>
+    <p class="sub">Paste any URL, describe what matters in plain language, and get a developer-ready issue report — no test scripts to write.</p>
+
+    <div class="card">
+      <h3>“Point it at a site. It finds what breaks — and shows you where.”</h3>
+      <p class="hook">Any URL + plain-language notes → crawled, tested, red-penned, reported</p>
+      <p>The agent crawls the site and runs <b>37 structured test cases</b> — navigation and search, forms and validation, catalogue sorting, cart and checkout flows, authenticated data checks after login, and complex edge scenarios like quantity abuse, state loss on back/forward, and dead-end journeys. Your notes steer it on the fly: <b>“checkout pe focus, coupon WELCOME10 valid”</b> becomes prioritised checks and assertions.</p>
+      <p>Every failure gets a <b>red-pen annotated screenshot</b> — box, arrow and label on the exact problem — mapped into one consolidated <b>severity Excel report</b> with numbered reproduce steps, expected vs actual, and a Pass/Fail/Blocked test-case sheet. Access is <b>owner-password gated</b>; an optional <b>Anthropic Claude API key</b> unlocks AI generation of complex scenarios from free-text descriptions.</p>
+
+      <div class="flow" aria-label="Architecture: URL and notes to Crawl to Test cases to Red-pen evidence to Excel report">
+        <div class="node"><span class="icon">🔗</span><b>URL + Notes</b><small>Any website, plus what to focus on, in your own words</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="icon">🕷️</span><b>Crawl</b><small>Same-domain pages, links, console &amp; network errors</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="icon">🧪</span><b>37 Test Cases</b><small>Flows, cart/checkout, auth, complex scenarios</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="icon">🖍️</span><b>Red-Pen Evidence</b><small>Annotated screenshot on every issue</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="icon">📊</span><b>Excel Report</b><small>Severity list developers can act on directly</small></div>
+      </div>
+
+      <p style="margin-top:24px"><span class="btn">🔒 Private repo — demo on request</span></p>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="mini">
+        <h4>🎯 First live run</h4>
+        <p>On its first run against a production commerce site, the agent found <b>63 issues, including 4 critical</b> — test content live in production, a blank page on invalid IDs, a payment test-mode hint, and a raw server error leaking version details.</p>
+      </div>
+      <div class="mini">
+        <h4>🛡️ Safe by default</h4>
+        <p>Dummy data only. It never places real orders, creates accounts, or uses real credentials — test orders need an explicit flag plus official gateway test data, and login testing uses test accounts you supply.</p>
+      </div>
+      <div class="mini">
+        <h4>🧰 Stack</h4>
+        <p>Python driving a real browser with <b>Playwright</b>, <b>Pillow</b> for red-pen annotation, <b>openpyxl</b> for the severity report. Fully generic — no site-specific hardcoding; language and gateway patterns are config, not code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2>What I build</h2>
@@ -162,6 +207,7 @@
       <span class="hot">LangGraph agents</span>
       <span class="hot">RAG</span>
       <span class="hot">Voice cloning / TTS</span>
+      <span class="hot">Playwright QA agents</span>
       <span>Adobe Commerce / Magento 2</span>
       <span>ACCS</span>
       <span>Edge Delivery Services</span>
