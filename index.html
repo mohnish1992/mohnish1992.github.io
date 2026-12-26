@@ -3,245 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohnish Giripunje — Adobe Commerce Technical Lead · Agentic AI for Commerce</title>
-<meta name="description" content="Adobe Commerce Technical Lead building agentic AI for commerce. Voice-cloned daily check-in agent, BugHunter AI, LangGraph, RAG, Magento 2, ACCS, Edge Delivery Services.">
+<title>Mohnish Giripunje — BugHunter AI · Adobe Commerce Technical Lead</title>
+<meta name="description" content="Mohnish Giripunje, Adobe Commerce Technical Lead (11 years) and creator of BugHunter AI — an autonomous QA agent for websites and Android apps. Vibe-testing, critical flows, API testing, Excel reports by email.">
 <style>
-  :root{
-    --bg:#0b0e14; --bg2:#11151f; --card:#151a27; --border:#232b3d;
-    --text:#e8ecf4; --muted:#9aa6bd; --accent:#ff7a45; --accent2:#ffb199;
-    --chip:#1b2233; --radius:16px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent2);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-  /* Hero */
-  .hero{padding:88px 0 56px;background:radial-gradient(900px 420px at 50% -120px,rgba(255,122,69,.18),transparent 65%),linear-gradient(180deg,var(--bg2),var(--bg))}
-  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px}
-  h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.12;letter-spacing:-.02em}
-  .headline{font-size:clamp(1.1rem,3vw,1.45rem);color:var(--muted);margin-top:14px;max-width:680px}
-  .headline strong{color:var(--text);font-weight:600}
-  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .meta span{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted)}
-  .meta span b{color:var(--text);font-weight:600}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.98rem;border:1px solid var(--border);color:var(--text);background:var(--card)}
-  .btn:hover{text-decoration:none;border-color:var(--accent)}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0e06}
-  .btn.primary:hover{background:var(--accent2)}
-  /* Sections */
-  section{padding:52px 0}
-  h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.01em;margin-bottom:8px}
-  .sub{color:var(--muted);max-width:720px;margin-bottom:28px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
-  .tag{display:inline-block;background:rgba(255,122,69,.14);color:var(--accent2);border:1px solid rgba(255,122,69,.35);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
-  .card h3{font-size:1.45rem;margin-bottom:6px}
-  .hook{font-size:1.12rem;color:var(--accent2);font-weight:600;margin-bottom:16px}
-  .card p{color:var(--muted);margin-bottom:14px}
-  .card p b{color:var(--text)}
-  /* Architecture flow */
-  .flow{display:flex;align-items:stretch;gap:0;margin:26px 0 8px;flex-wrap:wrap}
-  .node{flex:1 1 140px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 12px;text-align:center}
-  .node .icon{font-size:1.5rem;display:block;margin-bottom:6px}
-  .node b{display:block;font-size:.95rem}
-  .node small{color:var(--muted);font-size:.8rem;line-height:1.45;display:block;margin-top:4px}
-  .arrow{align-self:center;color:var(--accent);font-size:1.3rem;padding:0 6px;font-weight:700}
-  @media(max-width:640px){.flow{flex-direction:column}.arrow{transform:rotate(90deg);padding:4px 0}}
-  /* Audio demos */
-  .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
-  .demo{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px}
-  .demo b{display:block;margin-bottom:4px}
-  .demo small{color:var(--muted);display:block;margin-bottom:12px;font-size:.86rem;line-height:1.5}
-  audio{width:100%;height:40px}
-  /* Trade-offs */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-  .mini{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
-  .mini h4{margin-bottom:8px;font-size:1.02rem}
-  .mini p{color:var(--muted);font-size:.94rem}
-  /* Skills */
-  .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chips span{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:.92rem}
-  .chips span.hot{border-color:rgba(255,122,69,.5);color:var(--accent2)}
-  /* Roadmap */
-  .road{list-style:none}
-  .road li{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:14px}
-  .road b{display:block;margin-bottom:4px}
-  .road span{color:var(--muted);font-size:.95rem}
-  .status{float:right;background:rgba(255,122,69,.14);color:var(--accent2);border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:700}
-  footer{border-top:1px solid var(--border);padding:36px 0 48px;color:var(--muted);font-size:.92rem;text-align:center}
+:root{--bg:#0a0d13;--bg2:#10141f;--card:#141a28;--border:#232c40;--text:#eef1f8;--muted:#9aa6bd;--accent:#ff7a45;--accent2:#ffb199;--chip:#1a2132;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:1.05rem}.logo span{color:var(--accent)}
+nav .links{display:flex;gap:18px;font-size:.95rem;flex-wrap:wrap}
+.hero{padding:56px 0 64px;background:radial-gradient(1000px 480px at 50% -140px,rgba(255,122,69,.22),transparent 65%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px}
+h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.08;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(90deg,var(--accent),#ffc46b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline{font-size:clamp(1.08rem,3vw,1.4rem);color:var(--muted);margin-top:16px;max-width:760px}
+.headline strong{color:var(--text)}
+.owner{display:flex;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ffc46b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:#1a0e06}
+.owner b{display:block}.owner small{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.meta span{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted)}
+.meta span b{color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;font-size:1rem;border:1px solid var(--border);color:var(--text);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0e06}
+.btn.primary:hover{background:var(--accent2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:44px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center}
+.stat b{font-size:1.7rem;color:var(--accent2);display:block}.stat small{color:var(--muted)}
+section{padding:56px 0}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);letter-spacing:-.01em;margin-bottom:8px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px}
+.tag{display:inline-block;background:rgba(255,122,69,.14);color:var(--accent2);border:1px solid rgba(255,122,69,.35);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.card h3{font-size:1.5rem;margin-bottom:6px}.hook{font-size:1.12rem;color:var(--accent2);font-weight:600;margin-bottom:16px}
+.card p{color:var(--muted);margin-bottom:14px}.card p b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.mini{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.mini h4{margin-bottom:8px;font-size:1.05rem}.mini p{color:var(--muted);font-size:.95rem}
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;margin:26px 0 8px}
+.node{flex:1 1 140px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 12px;text-align:center}
+.node .icon{font-size:1.5rem;display:block;margin-bottom:6px}.node b{display:block;font-size:.95rem}
+.node small{color:var(--muted);font-size:.8rem;line-height:1.45;display:block;margin-top:4px}
+.arrow{align-self:center;color:var(--accent);font-size:1.3rem;padding:0 6px;font-weight:700}
+@media(max-width:640px){.flow{flex-direction:column}.arrow{transform:rotate(90deg);padding:4px 0}.card{padding:22px}}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.demo{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px}
+.demo b{display:block;margin-bottom:4px}.demo small{color:var(--muted);display:block;margin-bottom:12px;font-size:.86rem}
+audio{width:100%;height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:.92rem}
+.chips span.hot{border-color:rgba(255,122,69,.5);color:var(--accent2)}
+.road{list-style:none}.road li{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:14px}
+.road b{display:block;margin-bottom:4px}.road span{color:var(--muted);font-size:.95rem}
+.status{float:right;background:rgba(255,122,69,.14);color:var(--accent2);border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:700}
+footer{border-top:1px solid var(--border);padding:36px 0 48px;color:var(--muted);font-size:.92rem;text-align:center}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker">Nagpur, India · Open to hybrid / remote</div>
-    <h1>Mohnish Giripunje</h1>
-    <p class="headline"><strong>Adobe Commerce Technical Lead</strong> building <strong>agentic AI for commerce</strong> — production commerce engineering meets LLM agents that actually ship.</p>
-    <div class="meta">
-      <span><b>11 years</b> PHP</span>
-      <span><b>5 years</b> Magento 2</span>
-      <span><b>Claude Certified</b> Architect</span>
-      <span>ACCS · EDS · App Builder</span>
-    </div>
-    <div class="cta">
-      <a class="btn primary" href="#voice-agent">▶ Hear the voice agent</a>
-      <a class="btn" href="#qa-agent">🐛 BugHunter AI</a>
-      <a class="btn" href="https://github.com/mohnish1992">GitHub profile</a>
-      <a class="btn" href="https://github.com/mohnish1992/voice-checkin-agent">Voice Agent repo</a>
-    </div>
+<header class="hero"><div class="wrap">
+  <nav>
+    <div class="logo">🐛 BugHunter <span>AI</span></div>
+    <div class="links"><a href="#bughunter">Product</a><a href="#voice-agent">Voice Agent</a><a href="#skills">Skills</a><a href="https://github.com/mohnish1992">GitHub</a></div>
+  </nav>
+  <div class="kicker">Flagship product · Live demo</div>
+  <h1>BugHunter AI<br><span class="grad">Autonomous QA for websites &amp; Android apps</span></h1>
+  <p class="headline">Paste a URL, describe what matters in plain language — <strong>vibe-testing</strong> — and BugHunter crawls, tests critical flows end to end, and emails a <strong>developer-ready Excel report</strong> with red-pen evidence. No test scripts to write.</p>
+  <div class="owner">
+    <div class="avatar">MG</div>
+    <div><b>Created by Mohnish Giripunje</b><small>Adobe Commerce Technical Lead · 11 years PHP/Magento · Nagpur, India · Open to hybrid / remote</small></div>
   </div>
-</header>
-
-<section id="voice-agent">
-  <div class="wrap">
-    <span class="tag">Featured project</span>
-    <h2>Voice Check-In Agent</h2>
-    <p class="sub">A scheduled personal agent that keeps me accountable — gym, job search, day review — and talks like I talk.</p>
-
-    <div class="card">
-      <h3>“My agent briefs me 3× a day — in my own voice.”</h3>
-      <p class="hook">Morning plan · Afternoon job briefing · Evening review</p>
-      <p>Three times a day, a scheduled agent checks my context — today's plan, new hybrid/remote roles, application follow-ups — writes a short briefing in <b>Hinglish/Marathi, the way I actually speak</b>, clones my voice with a <b>free, local model</b> (Chatterbox Multilingual, MIT-licensed — no paid TTS API), and delivers it as a voice note.</p>
-      <p>The interesting part isn't the demo — it's the engineering calls: licence-checked model selection, scheduled pre-generation to hide CPU latency, Hindi phonetics for Marathi speech, and treating the voice sample as biometric data that <b>never enters the public repo</b>.</p>
-
-      <div class="flow" aria-label="Architecture: Scheduler to Agent to Voice Clone to Voice Note">
-        <div class="node"><span class="icon">⏰</span><b>Scheduler</b><small>3 daily runs<br>08:30 · 13:30 · 21:20 IST</small></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="icon">🤖</span><b>Agent</b><small>Reads context, writes a 35–50 word Hinglish/Marathi briefing</small></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="icon">🎙️</span><b>Voice Clone</b><small>Chatterbox (MIT), local CPU, zero-shot from a 20s sample</small></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="icon">🔊</span><b>Voice Note</b><small>Delivered with push notification, app closed or open</small></div>
-      </div>
-
-      <div class="demos">
-        <div class="demo">
-          <b>🌙 Evening check-in</b>
-          <small>A real scheduled run — day review and a follow-up reminder, in my cloned voice.</small>
-          <audio controls preload="none" src="assets/evening-checkin.mp3"></audio>
-        </div>
-        <div class="demo">
-          <b>🎧 Voice clone test</b>
-          <small>First test of the free local pipeline — Marathi/Hinglish line, ~80% voice match.</small>
-          <audio controls preload="none" src="assets/voice-clone-test.mp3"></audio>
-        </div>
-        <div class="demo">
-          <b>🗣️ Marathi + English sample</b>
-          <small>Longer mixed-language clip showing where the clone holds — and where it doesn't.</small>
-          <audio controls preload="none" src="assets/marathi-english-sample.mp3"></audio>
-        </div>
-      </div>
-
-      <p style="margin-top:24px"><a class="btn primary" href="https://github.com/mohnish1992/voice-checkin-agent">View code &amp; README on GitHub</a></p>
-    </div>
-
-    <div class="grid" style="margin-top:16px">
-      <div class="mini">
-        <h4>⚖️ Honest trade-off: latency</h4>
-        <p>On CPU, 15 seconds of speech takes 5–8 minutes to generate (~29× slower than realtime). So the agent pre-generates on a schedule instead of pretending to be live. A faster Kokoro + OpenVoice pipeline is the next experiment.</p>
-      </div>
-      <div class="mini">
-        <h4>🔒 Privacy by design</h4>
-        <p>The repo ships code only. The reference voice sample is biometric data — it stays local, gitignored, never committed. Anyone who clones the repo records their own voice in the browser UI.</p>
-      </div>
-      <div class="mini">
-        <h4>💸 Why free &amp; local</h4>
-        <p>Paid voice APIs would cost ~₹1,900/month for this volume. Chatterbox is MIT-licensed and runs on a small VM — the whole agent costs nothing to run. Model choice was licence-first, not hype-first.</p>
-      </div>
-    </div>
+  <div class="cta">
+    <a class="btn primary" id="bughunter-live-interface" href="https://bughunter-ai-production-d6acf1e8.up.railway.app/" target="_blank" rel="noopener">▶ Try the live interface</a>
+    <a class="btn" href="#bughunter">How it works</a>
+    <a class="btn" href="https://github.com/mohnish1992">GitHub profile</a>
   </div>
-</section>
+  <div class="stats">
+    <div class="stat"><b>40+</b><small>structured test cases per run</small></div>
+    <div class="stat"><b>63</b><small>issues on first production run, 4 critical</small></div>
+    <div class="stat"><b>11 yrs</b><small>commerce engineering behind it</small></div>
+    <div class="stat"><b>₹0</b><small>hosting — Railway + GitHub Actions free tiers</small></div>
+  </div>
+</div></header>
 
-<section id="qa-agent">
-  <div class="wrap">
-    <span class="tag">Private product</span>
-    <h2>BugHunter AI — vibe-testing for websites and Android apps</h2>
-    <p class="sub">Paste any website URL today (Android app testing coming soon), describe what matters in plain language, and get a developer-ready issue report — no test scripts to write.</p>
+<section id="bughunter"><div class="wrap">
+  <span class="tag">Primary product</span>
+  <h2>“Point it at a site. It finds what breaks — and shows you where.”</h2>
+  <p class="sub">Built like a senior tester thinks: money journeys first, honest Pass / Fail / Blocked verdicts, and evidence a developer can act on without asking follow-up questions.</p>
 
-    <div class="card">
-      <h3>“Point it at a site. It finds what breaks — and shows you where.”</h3>
-      <p class="hook">Any URL + plain-language notes → crawled, tested, red-penned, reported</p>
-      <p>The agent crawls the site and runs <b>37 structured test cases</b> — navigation and search, forms and validation, catalogue sorting, cart and checkout flows, authenticated data checks after login, and complex edge scenarios like quantity abuse, state loss on back/forward, and dead-end journeys. Your notes steer it on the fly: <b>“checkout pe focus, coupon WELCOME10 valid”</b> becomes prioritised checks and assertions.</p>
-      <p>Every failure gets a <b>red-pen annotated screenshot</b> — box, arrow and label on the exact problem — mapped into one consolidated <b>severity Excel report</b> with numbered reproduce steps, expected vs actual, and a Pass/Fail/Blocked test-case sheet. Access is <b>owner-password gated</b>; an optional <b>Anthropic Claude API key</b> unlocks AI generation of complex scenarios from free-text descriptions.</p>
+  <div class="grid">
+    <div class="mini"><h4>🎯 Critical flows first</h4><p>Site-type detection (ecommerce, SaaS, booking, donation, education) steers the crawl to browse → product → cart → checkout, signup/login, search and lead journeys. A broken money step is Critical/P0 with a screenshot of the exact failing step.</p></div>
+    <div class="mini"><h4>🗣️ Vibe-testing</h4><p>Notes steer the run: <b>“only checkout flow, coupon SAVE10”</b> tests just that and ignores the rest. Say <b>“full test plus…”</b> for everything plus your scenario. Plain language in, prioritised checks out.</p></div>
+    <div class="mini"><h4>🔌 API testing</h4><p>Captures XHR/fetch traffic, discovers REST/GraphQL and OpenAPI, checks status, latency, schema leaks, unauthenticated sensitive data, CORS and pagination — safe methods only by default.</p></div>
+    <div class="mini"><h4>📱 Android apps</h4><p>APK static analysis (permissions, exported components, embedded secrets), live API-flow journeys derived from the app, and a dynamic UI runner for emulator/device hosts.</p></div>
+    <div class="mini"><h4>🖍️ Red-pen evidence</h4><p>Every issue carries an annotated screenshot — box, arrow, label on the exact problem — with reproduce steps, expected vs actual, priority and “why it matters”.</p></div>
+    <div class="mini"><h4>📧 Report by email</h4><p>Severity Excel report (Issues, Test Cases, API, Recommendations) delivered to your inbox from BugHunter AI, or downloadable from the interface. Live step-by-step activity while it runs.</p></div>
+  </div>
 
-      <div class="flow" aria-label="Architecture: URL and notes to Crawl to Test cases to Red-pen evidence to Excel report">
-        <div class="node"><span class="icon">🔗</span><b>URL + Notes</b><small>Any website, plus what to focus on, in your own words</small></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="icon">🕷️</span><b>Crawl</b><small>Same-domain pages, links, console &amp; network errors</small></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="icon">🧪</span><b>37 Test Cases</b><small>Flows, cart/checkout, auth, complex scenarios</small></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="icon">🖍️</span><b>Red-Pen Evidence</b><small>Annotated screenshot on every issue</small></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="icon">📊</span><b>Excel Report</b><small>Severity list developers can act on directly</small></div>
-      </div>
-
-      <p style="margin-top:24px"><a class="btn" id="bughunter-live-interface" href="https://bughunter-ai-production-d6acf1e8.up.railway.app/" target="_blank" rel="noopener">▶ Live interface</a> <span class="btn">🔒 Private repo — demo on request</span></p>
-      <p class="sub" style="margin-top:10px">The live interface is owner-password gated — access is shared on request for demos.</p>
+  <div class="card" style="margin-top:16px">
+    <h3>Architecture — free-tier, production-shaped</h3>
+    <p>A lightweight public interface on <b>Railway</b> dispatches each test to a <b>GitHub Actions</b> worker (8 GB RAM) running Python + Playwright with a real Chromium browser. Owner-password gated, private codebase, honest blocked/incomplete reporting when a site can't be reached — never fake criticals.</p>
+    <div class="flow">
+      <div class="node"><span class="icon">🔗</span><b>URL + Notes</b><small>Any website or APK link, plain-language focus</small></div><div class="arrow">→</div>
+      <div class="node"><span class="icon">🖥️</span><b>Railway UI</b><small>Stable public interface, guided agent tour</small></div><div class="arrow">→</div>
+      <div class="node"><span class="icon">⚙️</span><b>Actions Worker</b><small>Playwright crawl, flows, API probes</small></div><div class="arrow">→</div>
+      <div class="node"><span class="icon">🖍️</span><b>Red-Pen Evidence</b><small>Annotated screenshot per issue</small></div><div class="arrow">→</div>
+      <div class="node"><span class="icon">📊</span><b>Excel + Email</b><small>Severity report, fix order, recommendations</small></div>
     </div>
+    <p style="margin-top:24px"><a class="btn primary" href="https://bughunter-ai-production-d6acf1e8.up.railway.app/" target="_blank" rel="noopener">▶ Live interface</a> <span class="btn">🔒 Private repo — demo on request</span></p>
+    <p class="sub" style="margin-top:10px">The interface is owner-password gated; demo access is shared on request. Safe by default: dummy data only, never real orders or credentials.</p>
+  </div>
+</div></section>
 
-    <div class="grid" style="margin-top:16px">
-      <div class="mini">
-        <h4>🎯 First live run</h4>
-        <p>On its first run against a production commerce site, the agent found <b>63 issues, including 4 critical</b> — test content live in production, a blank page on invalid IDs, a payment test-mode hint, and a raw server error leaking version details.</p>
-      </div>
-      <div class="mini">
-        <h4>🛡️ Safe by default</h4>
-        <p>Dummy data only. It never places real orders, creates accounts, or uses real credentials — test orders need an explicit flag plus official gateway test data, and login testing uses test accounts you supply.</p>
-      </div>
-      <div class="mini">
-        <h4>🧰 Stack</h4>
-        <p>Python driving a real browser with <b>Playwright</b>, <b>Pillow</b> for red-pen annotation, <b>openpyxl</b> for the severity report. Fully generic — no site-specific hardcoding; language and gateway patterns are config, not code.</p>
-      </div>
+<section id="voice-agent"><div class="wrap">
+  <span class="tag">Secondary project</span>
+  <h2>Voice Check-In Agent</h2>
+  <p class="sub">A scheduled personal agent that briefs me 3× a day — gym, job search, day review — in my own cloned voice, built on a free local model.</p>
+  <div class="card">
+    <h3>“My agent briefs me 3× a day — in my own voice.”</h3>
+    <p class="hook">Morning plan · Afternoon job briefing · Evening review</p>
+    <p>Three times a day, a scheduled agent reads my context, writes a short briefing in <b>Hinglish/Marathi, the way I actually speak</b>, clones my voice with <b>Chatterbox Multilingual</b> (MIT-licensed, local CPU — no paid TTS API), and delivers it as a voice note. Licence-first model selection, scheduled pre-generation to hide CPU latency, and the voice sample treated as biometric data that <b>never enters the public repo</b>.</p>
+    <div class="flow">
+      <div class="node"><span class="icon">⏰</span><b>Scheduler</b><small>3 daily runs, IST</small></div><div class="arrow">→</div>
+      <div class="node"><span class="icon">🤖</span><b>Agent</b><small>35–50 word Hinglish/Marathi briefing</small></div><div class="arrow">→</div>
+      <div class="node"><span class="icon">🎙️</span><b>Voice Clone</b><small>Chatterbox (MIT), zero-shot, local</small></div><div class="arrow">→</div>
+      <div class="node"><span class="icon">🔊</span><b>Voice Note</b><small>Push notification delivery</small></div>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>What I build</h2>
-    <p class="sub">Eleven years of commerce backends, now pointed at agents: the moat is knowing where orders, payments and catalogs actually break.</p>
-    <div class="chips">
-      <span class="hot">LangGraph agents</span>
-      <span class="hot">RAG</span>
-      <span class="hot">Voice cloning / TTS</span>
-      <span class="hot">BugHunter AI · Playwright QA</span>
-      <span>Adobe Commerce / Magento 2</span>
-      <span>ACCS</span>
-      <span>Edge Delivery Services</span>
-      <span>App Builder</span>
-      <span>GraphQL</span>
-      <span>PHP 8.4 · Laravel</span>
-      <span>Payments</span>
-      <span>Fraud screening</span>
-      <span>Identity verification</span>
-      <span>MySQL / MariaDB</span>
-      <span>Technical leadership</span>
+    <div class="demos">
+      <div class="demo"><b>🌙 Evening check-in</b><small>A real scheduled run — day review and a follow-up reminder, in my cloned voice.</small><audio controls preload="none" src="assets/evening-checkin.mp3"></audio></div>
+      <div class="demo"><b>🎧 Voice clone test</b><small>First test of the free local pipeline — Marathi/Hinglish line, ~80% voice match.</small><audio controls preload="none" src="assets/voice-clone-test.mp3"></audio></div>
+      <div class="demo"><b>🗣️ Marathi + English sample</b><small>Longer mixed-language clip showing where the clone holds — and where it doesn't.</small><audio controls preload="none" src="assets/marathi-english-sample.mp3"></audio></div>
     </div>
+    <p style="margin-top:24px"><a class="btn" href="https://github.com/mohnish1992/voice-checkin-agent">View code &amp; README on GitHub</a></p>
   </div>
-</section>
+</div></section>
 
-<section>
-  <div class="wrap">
-    <h2>Building next</h2>
-    <p class="sub">The same agent pattern, aimed at commerce problems store teams feel every day.</p>
-    <ul class="road">
-      <li><span class="status">Next</span><b>Commerce MCP Server + Catalog Agent</b><span>An MCP server exposing Adobe Commerce GraphQL as agent tools — product search, order status, fraud-signal checks — with a LangGraph agent, FastAPI and evaluated RAG over product docs.</span></li>
-      <li><span class="status">Planned</span><b>Order-Triage Agent</b><span>Multi-step LangGraph agent with tool calling and human-in-the-loop for order/support triage, traced and evaluated on a real test set.</span></li>
-      <li><span class="status">Exploring</span><b>Faster voice pipeline</b><span>Kokoro TTS + OpenVoice tone conversion to take voice notes from minutes to seconds, without giving up the free/local constraint.</span></li>
-    </ul>
+<section id="skills"><div class="wrap">
+  <h2>What I build</h2>
+  <p class="sub">Eleven years of commerce backends, now pointed at agents: the moat is knowing where orders, payments and catalogs actually break. Claude Certified Architect–Professional.</p>
+  <div class="chips">
+    <span class="hot">BugHunter AI · Playwright QA</span><span class="hot">LangGraph agents</span><span class="hot">RAG</span><span class="hot">Voice cloning / TTS</span>
+    <span>Adobe Commerce / Magento 2</span><span>ACCS</span><span>Edge Delivery Services</span><span>App Builder</span><span>GraphQL</span>
+    <span>PHP 8.4 · Laravel</span><span>Payments</span><span>Fraud screening</span><span>Identity verification</span><span>MySQL / MariaDB</span><span>Technical leadership</span>
   </div>
-</section>
+</div></section>
 
-<footer>
-  <div class="wrap">
-    Mohnish Giripunje · Nagpur, India<br>
-    <a href="https://github.com/mohnish1992">github.com/mohnish1992</a>
+<section><div class="wrap">
+  <span class="tag">Capstone &amp; AI projects</span>
+  <h2>Commerce depth, AI delivery</h2>
+  <p class="sub">Lead engineer on a US Tier-1 telecom digital commerce platform — payments, identity verification and fraud screening across a 48-module Adobe Commerce Enterprise Cloud storefront — with shipped AI systems alongside.</p>
+  <div class="grid">
+    <div class="mini"><h4>🛡️ IntelliGuard — LLM data-loss prevention</h4><p>Layered prompt guard (Python, FastAPI, Presidio, spaCy, LiteLLM): checksum-validated patterns, entity recognition and a local LLM judge; YAML policy engine choosing block / mask / honeytoken / allow, with response guarding. 42 pytest cases. Team project, Dec 2026.</p></div>
+    <div class="mini"><h4>🧭 Order Triage Agent</h4><p>LangGraph classify → route → draft | escalate agent over a 54-ticket support queue: 10 categories, tier-aware priority, policy routing, 100% on the 12-ticket labelled evaluation subset, 40 pytest cases, full audit trail.</p></div>
+    <div class="mini"><h4>📚 Benefits Policy Assistant (RAG)</h4><p>Retrieval-augmented QA over an HR policy handbook with section chunking, top-3 retrieval and mandatory policy-ID citations; failure probing eliminated two unsafe behaviours with no regressions.</p></div>
+    <div class="mini"><h4>⚡ ACCS + Edge Delivery POC</h4><p>Split-delivery scheduling on AEM Edge Delivery Services with Commerce drop-ins and App Builder — zero Magento backend changes; GraphQL Mesh / Hive Gateway federation evaluated for API unification.</p></div>
   </div>
-</footer>
+  <div class="grid" style="margin-top:16px">
+    <div class="mini"><h4>🏆 Achievements</h4><p>108 tickets delivered in 18 months (70 feature stories, 31 production defects) across 657 files; 185 unit test files authored/extended with clean PHPCS/PHPStan; promoted Senior → Lead Technical Consultant at Perficient (Feb 2025).</p></div>
+    <div class="mini"><h4>🎓 Certifications &amp; education</h4><p>Claude Certified Architect – Professional (CCAR-P), 2026 · L2 Agentic SDLC &amp; STLC, Perficient, Nov 2026 · B.E. Computer Science &amp; Engineering, RTM Nagpur University, 2014 · English, Hindi, Marathi.</p></div>
+    <div class="mini"><h4>💳 Payments &amp; trust domains</h4><p>Adyen, CyberSource Microform, Apple Pay / Google Pay vault tokenization, Ping Federate SSO, LexisNexis / IDVerse identity verification, ThreatMetrix fraud profiling — PCI-aware card capture.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Building next</h2>
+  <p class="sub">The same agent pattern, aimed at commerce problems store teams feel every day.</p>
+  <ul class="road">
+    <li><span class="status">Next</span><b>Commerce MCP Server + Catalog Agent</b><span>Adobe Commerce GraphQL as agent tools — product search, order status, fraud-signal checks — with LangGraph, FastAPI and evaluated RAG.</span></li>
+    <li><span class="status">Planned</span><b>BugHunter AI as a service</b><span>Customer accounts, per-run billing and report history on permanent hosting — QA as a service for commerce teams and agencies.</span></li>
+    <li><span class="status">Exploring</span><b>Faster voice pipeline</b><span>Kokoro TTS + OpenVoice tone conversion to take voice notes from minutes to seconds, free and local.</span></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  Mohnish Giripunje · Adobe Commerce Technical Lead · Nagpur, India<br>
+  <a href="https://github.com/mohnish1992">github.com/mohnish1992</a> · <a href="https://bughunter-ai-production-d6acf1e8.up.railway.app/">BugHunter AI live interface</a>
+</div></footer>
 
 </body>
 </html>
